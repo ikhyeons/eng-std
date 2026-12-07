@@ -1,6 +1,14 @@
-import { installerDownloadPath } from './download-file';
+import { installerDownloadPath, updateLog } from './download-file';
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
 
 export function renderIndexPage(version: string): string {
+  const notes = escapeHtml(updateLog());
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -140,6 +148,27 @@ export function renderIndexPage(version: string): string {
       padding: 10px 18px;
     }
     .download:hover { background: var(--accent-hover); }
+    .changelog {
+      max-height: 148px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fafafc;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .changelog::-webkit-scrollbar { width: 8px; }
+    .changelog::-webkit-scrollbar-thumb {
+      background: #d0d0de;
+      border-radius: 999px;
+    }
     .download small {
       font-size: 0.72rem;
       font-weight: 600;
@@ -168,6 +197,7 @@ export function renderIndexPage(version: string): string {
       <div class="tile"><strong>AI 회화</strong><span>영어 대화 연습</span></div>
       <div class="tile"><strong>프로필</strong><span>일정 · 메모 · 활동</span></div>
     </div>
+    <pre class="changelog">${notes}</pre>
     <div class="actions">
       <a class="download" href="${installerDownloadPath(version)}">Windows 앱 다운로드<small>v${version}</small></a>
       <a class="ghost" href="/docs">API 문서</a>

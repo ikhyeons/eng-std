@@ -20,6 +20,26 @@ function versionFilePath(): string | null {
   return candidates.find((file) => existsSync(file)) ?? null;
 }
 
+function resolvedUpdateLogFile(): string | null {
+  try {
+    return require.resolve('../products/update_log.txt');
+  } catch {
+    return null;
+  }
+}
+
+export function updateLog(): string {
+  const candidates = [
+    resolvedUpdateLogFile(),
+    join(process.cwd(), 'products', 'update_log.txt'),
+    join(__dirname, '..', 'products', 'update_log.txt'),
+    join(__dirname, '..', '..', 'products', 'update_log.txt'),
+  ].filter((file): file is string => Boolean(file));
+  const file = candidates.find((item) => existsSync(item));
+  if (!file) return '';
+  return readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
+}
+
 export function appVersion(): string {
   const file = versionFilePath();
   if (!file) {
