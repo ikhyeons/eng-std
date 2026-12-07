@@ -56,7 +56,7 @@ export function appVersion(): string {
 }
 
 export function installerFileName(version = appVersion()): string {
-  return `eng-std ${version}.zip`;
+  return `eng-std Setup ${version}.exe`;
 }
 
 export function installerDownloadPath(version = appVersion()): string {
