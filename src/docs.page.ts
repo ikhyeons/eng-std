@@ -1,3 +1,5 @@
+import { analyticsScript } from './analytics-script';
+
 export function renderSwaggerPage(): string {
   return `<!DOCTYPE html>
 <html lang="ko">
@@ -9,6 +11,7 @@ export function renderSwaggerPage(): string {
     body { margin: 0; background: #fafafa; }
     .swagger-ui .topbar { display: none; }
   </style>
+  ${analyticsScript}
 </head>
 <body>
   <div id="swagger-ui"></div>

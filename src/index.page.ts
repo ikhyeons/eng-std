@@ -1,3 +1,4 @@
+import { analyticsScript } from './analytics-script';
 import { installerDownloadPath, updateLog } from './download-file';
 
 function escapeHtml(value: string): string {
@@ -179,6 +180,7 @@ export function renderIndexPage(version: string): string {
       .card { padding: 28px 20px; }
     }
   </style>
+  ${analyticsScript}
 </head>
 <body>
   <main class="card">
